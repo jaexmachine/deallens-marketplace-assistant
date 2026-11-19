@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Deal Breaker – Facebook Marketplace Deal Finder",
   "short_name": "Deal Breaker",
-  "version": "0.7.1",
-  "description": "Analyze visible Facebook Marketplace listings for price trends, realistic margins, condition, and risk signals.",
+  "version": "1.0.0",
+  "description": "Compare Marketplace listings, estimate flip margins, and track your laptop deals.",
   "minimum_chrome_version": "114",
   "permissions": ["activeTab", "storage", "sidePanel", "tabs", "scripting"],
   "host_permissions": [
@@ -38,7 +38,7 @@
         "https://facebook.com/marketplace/*",
         "https://*.facebook.com/marketplace/*"
       ],
-      "js": ["src/scoring.js", "src/description-extractor.js", "src/scan-coordinator.js", "src/content.js"],
+      "js": ["src/scoring.js", "src/score-view.js", "src/description-extractor.js", "src/scan-coordinator.js", "src/content.js"],
       "css": ["styles/content.css"],
       "run_at": "document_idle"
     }

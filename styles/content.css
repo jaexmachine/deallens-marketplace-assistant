@@ -7,21 +7,29 @@
   color: #fff;
   display: inline-flex;
   font: 700 12px/1 system-ui, sans-serif;
-  height: 30px;
+  min-height: 42px;
   justify-content: center;
   min-width: 30px;
-  padding: 0 8px;
+  padding: 5px 9px;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 144px;
+  text-align: center;
   cursor: pointer;
   position: absolute;
   right: 8px;
   top: 8px;
   z-index: 20;
 }
+.deallens-badge-value { font-size: 15px; font-variant-numeric: tabular-nums; }
+.deallens-badge-status { font-size: 9px; font-weight: 600; line-height: 1.2; white-space: normal; }
+.deallens-badge:focus-visible { outline: 3px solid #fbd665; outline-offset: 2px; }
 .deallens-score-high { background: #087c5c; }
 .deallens-score-mid { background: #a45b08; }
 .deallens-score-low { background: #9b3240; }
 .deallens-score-pending { background: #52615b; min-width: 36px; }
 .deallens-badge:hover { filter: brightness(1.12); transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { .deallens-badge:hover { transform: none; } }
 #deallens-scan-control {
   align-items: center;
   background: #18231f;

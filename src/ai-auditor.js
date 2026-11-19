@@ -5,7 +5,20 @@
     type: "object",
     properties: {
       summary: { type: "string" },
-      detectedSpecs: { type: "array", items: { type: "string" } },
+      detectedSpecs: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            field: { type: "string" },
+            value: { type: "string" },
+            evidence: { type: "string" },
+            confidence: { type: "number", minimum: 0, maximum: 1 }
+          },
+          required: ["field", "value", "evidence", "confidence"],
+          additionalProperties: false
+        }
+      },
       defects: {
         type: "array",
         items: {
@@ -47,11 +60,22 @@
       category: compactText(listing.category, 80),
       ruleDetectedSpecs: listing.specs || {}
     };
-    return `Audit this Marketplace electronics listing using only the supplied text.\n\n${JSON.stringify(payload)}\n\nRules:\n- Do not invent a defect, specification, repair price, seller fact, or resale price.\n- A defect must include a short exact phrase from the listing as evidence.\n- If wording is Filipino, Taglish, ambiguous, or unsupported, lower confidence and say what needs confirmation.\n- repairCategory is only a general label such as battery, display, keyboard, storage, motherboard, or none; never provide a peso amount.\n- Liquidity is an advisory classification, not a price adjustment.\n- Questions should verify the most financially important unknowns.\n- Keep the summary under 70 words.`;
+    return `Audit this Marketplace electronics listing using only the supplied text.\n\n${JSON.stringify(payload)}\n\nRules:\n- Do not invent a defect, specification, repair price, seller fact, or resale price.\n- A defect must include a short exact phrase from the listing as evidence.\n- Extract model, CPU, RAM, storage, and GPU only when explicitly supported by the text. Include an exact evidence phrase and confidence for each; omit unsupported fields.\n- AI-extracted fields are suggestions for user review, not confirmed specifications.\n- If wording is Filipino, Taglish, ambiguous, or unsupported, lower confidence and say what needs confirmation.\n- repairCategory is only a general label such as battery, display, keyboard, storage, motherboard, or none; never provide a peso amount.\n- Liquidity is an advisory classification, not a price adjustment.\n- Questions should verify the most financially important unknowns.\n- Keep the summary under 70 words.`;
   }
 
   function strings(value, limit = 8) {
     return Array.isArray(value) ? value.filter(item => typeof item === "string").map(item => compactText(item, 300)).filter(Boolean).slice(0, limit) : [];
+  }
+
+  function specs(value) {
+    return Array.isArray(value) ? value.slice(0, 12).map(item => typeof item === "string"
+      ? { field: "Specification", value: compactText(item, 120), evidence: "", confidence: 0.5 }
+      : {
+        field: compactText(item?.field, 60) || "Specification",
+        value: compactText(item?.value, 120),
+        evidence: compactText(item?.evidence, 240),
+        confidence: number01(item?.confidence)
+      }).filter(item => item.value) : [];
   }
 
   function number01(value) {
@@ -65,7 +89,7 @@
     const allowedTiers = new Set(["high", "medium", "low", "unknown"]);
     return {
       summary: compactText(parsed.summary, 800) || "No reliable summary was produced.",
-      detectedSpecs: strings(parsed.detectedSpecs, 12),
+      detectedSpecs: specs(parsed.detectedSpecs),
       defects: Array.isArray(parsed.defects) ? parsed.defects.slice(0, 8).map(defect => ({
         label: compactText(defect?.label, 120),
         evidence: compactText(defect?.evidence, 300),

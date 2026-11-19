@@ -1,0 +1,12 @@
+{
+  "name": "deallens-marketplace-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-only Chrome extension for evaluating visible Marketplace electronics listings.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser-regression.js",
+    "check": "node scripts/validate.js",
+    "package": "bash scripts/package.sh"
+  }
+}

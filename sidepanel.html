@@ -11,53 +11,62 @@
     <div class="brand-mark">D</div>
     <div>
       <h1>Deal Breaker</h1>
-      <p>Facebook Marketplace Deal Finder</p>
+      <p>Marketplace deal analysis</p>
     </div>
-    <span class="privacy-pill">On-device</span>
+    <span class="privacy-pill" title="Your scans and deal log stay in Chrome storage.">On-device</span>
   </header>
 
   <main>
     <section class="hero-card">
       <div>
-        <p class="eyebrow">CURRENT SEARCH</p>
-        <h2 id="scanHeadline">Ready to inspect listings</h2>
-        <p id="scanDetail">Open Marketplace results, then scan what is loaded.</p>
+        <p class="eyebrow">BUYER FOCUS</p>
+        <h2 id="scanHeadline">Find your next deal</h2>
+        <p id="scanDetail">Choose what matters, then scan visible listings.</p>
       </div>
-      <button id="scanButton" class="primary-button">Scan loaded results</button>
-      <button id="batchAiButton" class="primary-button secondary hero-secondary" disabled>Checking on-device AI…</button>
-      <div id="scanStatus" class="scan-status" data-state="idle">
+      <label class="priority-row">Prioritize
+        <select id="buyerPriority" aria-label="Buyer priority">
+          <option value="balanced">Balanced deal</option>
+          <option value="lowest-price">Lowest price</option>
+          <option value="profit">Profit potential</option>
+          <option value="condition">Condition evidence</option>
+          <option value="low-risk">Lower risk</option>
+          <option value="specs">Complete specifications</option>
+        </select>
+      </label>
+      <button id="scanButton" class="primary-button">Scan this page</button>
+      <div id="scanStatus" class="scan-status" data-state="idle" role="status" aria-live="polite" aria-atomic="true">
         <span class="status-dot"></span>
         <span id="scanStatusText">Waiting for your first scan</span>
       </div>
-      <label class="toggle-row">
-        <span>Analyze new results while scrolling</span>
-        <input id="liveToggle" type="checkbox" checked>
-      </label>
+      <p class="hero-hint">Only listings visible in this Marketplace page are analyzed.</p>
     </section>
 
     <nav class="tabs" aria-label="Deal Breaker sections">
-      <button class="tab active" data-tab="deals">Deals</button>
+      <button class="tab active" data-tab="deals" aria-current="page">Deals</button>
       <button class="tab" data-tab="watchlist">Watchlist</button>
+      <button class="tab" data-tab="results">Results</button>
       <button class="tab" data-tab="settings">Settings</button>
     </nav>
 
     <section id="dealsPanel" class="panel active">
       <div class="summary-grid">
-        <article><strong id="totalCount">0</strong><span>on this page</span></article>
-        <article><strong id="dealCount">0</strong><span>promising</span></article>
-        <article><strong id="riskCount">0</strong><span>price/risk flags</span></article>
+        <article><strong id="totalCount">0</strong><span>scanned</span></article>
+        <article><strong id="dealCount">0</strong><span>match criteria</span></article>
+        <article><strong id="riskCount">0</strong><span>need review</span></article>
       </div>
       <div class="toolbar">
-        <label class="search-field"><span>⌕</span><input id="filterInput" type="search" placeholder="Filter listings"></label>
+        <label class="search-field"><span aria-hidden="true">⌕</span><input id="filterInput" type="search" placeholder="Search scanned listings" aria-label="Search scanned listings"></label>
         <select id="scopeSelect" aria-label="Filter by score">
-          <option value="promising">Promising on this page</option>
           <option value="current">All on this page</option>
-          <option value="good">Verified-value deals</option>
-          <option value="flagged">Risk/price flags</option>
+          <option value="good">Meets my criteria</option>
+          <option value="needs-checks">Needs more checks</option>
+          <option value="flagged">Risk / poor-value flags</option>
           <option value="history">All local history</option>
+          <option value="pipeline">Active deal pipeline</option>
         </select>
         <select id="sortSelect" aria-label="Sort listings">
-          <option value="score">Best score</option>
+          <option value="match">Best buyer fit</option>
+          <option value="score">Best deal score</option>
           <option value="newest">Newest</option>
           <option value="priceLow">Lowest price</option>
           <option value="profit">Highest estimated profit</option>
@@ -68,7 +77,7 @@
       <div id="emptyState" class="empty-state">
         <div class="radar-icon">◎</div>
         <h3 id="emptyTitle">No listings scanned yet</h3>
-        <p id="emptyMessage">DealLens analyzes only Marketplace results that are visible or loaded in your browser.</p>
+        <p id="emptyMessage">Deal Breaker reads only Marketplace listings loaded in your browser.</p>
       </div>
     </section>
 
@@ -77,18 +86,24 @@
       <div id="watchEmpty" class="empty-state"><h3>Your watchlist is empty</h3><p>Save a listing from the Deals tab to track it locally.</p></div>
     </section>
 
+    <section id="resultsPanel" class="panel">
+      <div id="businessSummary" class="business-summary"></div>
+    </section>
+
     <section id="settingsPanel" class="panel">
       <form id="settingsForm" class="settings-card">
-        <label>Maximum purchase price <span>PHP</span><input name="maxPrice" type="number" min="0" step="500"></label>
+        <label>Maximum purchase price <span>PHP · 0 = no limit</span><input name="maxPrice" type="number" min="0" step="1" required></label>
         <label>Minimum good-deal score <span>1.0–10.0</span><input name="minimumScore" type="number" min="1" max="10" step="0.1"></label>
-        <label>Default repair + transport costs <span>PHP</span><input name="defaultCosts" type="number" min="0" step="100"></label>
+        <label>Default transport + preparation <span>PHP</span><input name="defaultCosts" type="number" min="0" step="1" required></label>
         <label>Product keywords <span>comma separated</span><textarea name="keywords" rows="3"></textarea></label>
         <label>Appearance <span>panel theme</span><select name="theme"><option value="system">Follow system</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <label class="toggle-row settings-toggle"><span>Auto-analyze listings loaded while scrolling</span><input id="liveToggle" type="checkbox"></label>
+        <p class="fine-print">Budget, keywords and minimum score control “Meets my criteria.” They do not change the item's financial score. Repair estimates are added separately from preparation costs.</p>
         <button class="primary-button" type="submit">Save settings</button>
       </form>
       <section class="learning-card">
         <div><strong>Personalization</strong><span id="learningStatus">No feedback yet</span></div>
-        <p>Watching items teaches Deal Breaker what you like. Dismissing items teaches it what to show less often. This changes Match Score only—not financial Deal Score.</p>
+        <p>Your buyer focus and saved or dismissed items affect Match Score only. Financial Deal Score stays unchanged.</p>
         <button id="resetLearning" class="quiet-button">Reset learned preferences</button>
       </section>
       <button id="restoreDismissed" class="quiet-button">Allow dismissed listings again (<span id="dismissedCount">0</span>)</button>
@@ -97,13 +112,15 @@
     </section>
   </main>
 
-  <dialog id="detailDialog">
+  <dialog id="detailDialog" aria-label="Listing analysis and actions">
     <form method="dialog"><button class="close-button" aria-label="Close">×</button></form>
     <div id="detailContent"></div>
   </dialog>
 
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="src/scoring.js"></script>
+  <script src="src/score-view.js"></script>
+  <script src="src/business-metrics.js"></script>
   <script src="src/storage.js"></script>
   <script src="src/description-extractor.js"></script>
   <script src="src/scan-coordinator.js"></script>
