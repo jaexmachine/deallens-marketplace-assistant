@@ -2,9 +2,9 @@
   "manifest_version": 3,
   "name": "Deal Breaker – Facebook Marketplace Deal Finder",
   "short_name": "Deal Breaker",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Compare Marketplace listings, estimate flip margins, and track your laptop deals.",
-  "minimum_chrome_version": "114",
+  "minimum_chrome_version": "116",
   "permissions": ["activeTab", "storage", "sidePanel", "tabs", "scripting"],
   "host_permissions": [
     "https://facebook.com/marketplace/*",

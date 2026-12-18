@@ -12,6 +12,7 @@ if (!fs.existsSync(path.join(root, "src/score-view.js"))) throw new Error("Share
 if (missing.length) throw new Error(`Missing required files: ${missing.join(", ")}`);
 if (manifest.manifest_version !== 3) throw new Error("Manifest must use version 3");
 if (manifest.version !== packageJson.version) throw new Error("Manifest and package versions must match");
+if (Number(manifest.minimum_chrome_version) < 116) throw new Error("Badge-triggered side panel opening requires Chrome 116 or later");
 const allowedHosts = new Set(["https://facebook.com/marketplace/*", "https://*.facebook.com/marketplace/*"]);
 if (!manifest.host_permissions.length || !manifest.host_permissions.every(value => allowedHosts.has(value))) throw new Error("Host permission is broader than Marketplace");
 if (!manifest.permissions.includes("scripting")) throw new Error("Scripting permission is required for scanner recovery");

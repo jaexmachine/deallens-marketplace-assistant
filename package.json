@@ -1,6 +1,6 @@
 {
   "name": "deallens-marketplace-assistant",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "description": "Local-only Chrome extension for evaluating visible Marketplace electronics listings.",
   "scripts": {

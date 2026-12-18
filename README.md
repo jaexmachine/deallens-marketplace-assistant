@@ -2,7 +2,7 @@
 
 Deal Breaker is a Chrome extension for comparing Marketplace listings and tracking electronics flips. Choose a buyer focus, scan visible listings, and review the deal score, estimated margin, and evidence before deciding what to inspect. It uses your existing Facebook session and never sends messages or buys items automatically.
 
-Version 1.0.0 keeps the 1.0–10.0 deal score and adds buyer-focused ranking, an outcome log, and a simplified scan-first panel. Badges and panel cards share one calculation. Missing evidence is shown separately from a disclosed defect or a poor financial deal.
+Version 1.0.2 keeps the 1.0–10.0 deal score and adds buyer-focused ranking, an outcome log, and a themed scan-first panel. Click a Marketplace rating badge to open that listing's details in the side panel. Chrome 116 or later is required. Badges and panel cards share one calculation. Missing evidence is shown separately from a disclosed defect or a poor financial deal.
 
 | Indicator | Meaning | Next action |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ The scanner excludes extension badges from seller text, queues follow-up scans d
 
 ## Install
 
-1. Extract `Deal-Breaker-1.0.0.zip` to a permanent folder.
+1. Extract `Deal-Breaker-1.0.2.zip` to a permanent folder.
 2. Open `chrome://extensions` in Chrome.
 3. Enable **Developer mode**.
 4. Click **Load unpacked**.
@@ -47,7 +47,7 @@ Replace the files inside the same folder already loaded in Chrome. Do not uninst
 
 ## Use
 
-Open Facebook Marketplace and Deal Breaker. Set **Prioritize** to the buyer focus that matters, then select **Scan this page**. Scroll to load more results and scan again. Listings are ranked by buyer fit by default; the separate 1–10 Deal Score remains the financial and evidence rating. Open a listing for its estimated spread, risks, inspection checklist, and optional AI review. **Find comparable listings** opens a search you can scan to improve the local asking-price range.
+Open Facebook Marketplace and Deal Breaker. Set **Prioritize** to the buyer focus that matters, then select **Scan this page**. Scroll to load more results and scan again. Click a rating badge on a Marketplace card to open that listing's details. Listings are ranked by buyer fit by default; the separate 1–10 Deal Score remains the financial and evidence rating. Open a listing for its estimated spread, risks, inspection checklist, and optional AI review. **Find comparable listings** opens a search you can scan to improve the local asking-price range.
 
 Use the feedback buttons to explain whether an item is too expensive, the wrong product, in bad condition, or simply uninteresting. This trains Match Score only. Deal progress can be recorded as New, Watching, Contacted, Meetup scheduled, Purchased, Sold, or Rejected; the active pipeline is available from the Deals filter.
 
